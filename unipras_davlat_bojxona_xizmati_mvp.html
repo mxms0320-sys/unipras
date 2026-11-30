@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unipras — Davlat Bojxona Xizmati</title>
+  <style>
+    /* =========================================================
+       1. BASE RESET & BRIGHT WHITE GOVTECH THEME (100% PURE CSS)
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: #ffffff;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================================================
+       2. ROTATING STATE CUSTOMS SERVICE EMBLEM WATERMARK
+       ========================================================= */
+    @keyframes spinClockwise {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .bg-watermark {
+      position: fixed;
+      top: 52%;
+      left: 50%;
+      width: min(540px, 88vw);
+      height: min(540px, 88vw);
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+      animation: spinClockwise 60s linear infinite;
+      user-select: none;
+    }
+
+    /* =========================================================
+       3. STICKY HEADER & NAVIGATION
+       ========================================================= */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid #e2e8f0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 600;
+      color: #047857;
+      margin-top: 2px;
+    }
+
+    .role-nav {
+      display: flex;
+      background-color: #f8fafc;
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      gap: 4px;
+    }
+
+    .role-btn {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-btn:hover {
+      color: #0f172a;
+      background-color: #e2e8f0;
+    }
+
+    .role-btn.active {
+      background-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
+
+    .pending-dot {
+      background-color: #d97706;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .btn-reset {
+      background-color: #ffffff;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background-color: #f8fafc;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    /* =========================================================
+       4. LAYOUT GRIDS & CARDS
+       ========================================================= */
+    .main-container {
+      position: relative;
+      z-index: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-slate {
+      background-color: rgba(248, 250, 252, 0.96);
+      border: 1px solid #e2e8f0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #047857;
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .metric-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-note {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 8px;
+    }
+
+    .text-green { color: #059669; }
+    .text-red { color: #dc2626; }
+    .text-amber { color: #d97706; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* =========================================================
+       5. PROGRESS BARS, PILLS & BUTTONS
+       ========================================================= */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #059669;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.danger { background-color: #dc2626; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-slate { background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; }
+    .pill-green { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-red { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .pill-amber { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary { background-color: #059669; color: #ffffff; }
+    .btn-primary:hover { background-color: #047857; }
+
+    .btn-navy { background-color: #0f172a; color: #ffffff; }
+    .btn-navy:hover { background-color: #1e293b; }
+
+    .btn-outline { background-color: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; }
+    .btn-outline:hover { background-color: #f8fafc; border-color: #94a3b8; }
+
+    .btn-soft-green { background-color: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .btn-soft-green:hover { background-color: #d1fae5; }
+
+    .btn-danger { background-color: #dc2626; color: #ffffff; }
+    .btn-danger:hover { background-color: #b91c1c; }
+
+    .btn-soft-red { background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .btn-soft-red:hover { background-color: #fee2e2; }
+
+    .btn-soft-amber { background-color: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .btn-soft-amber:hover { background-color: #fef3c7; }
+
+    .btn:disabled { opacity: 0.65; cursor: default; }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    /* =========================================================
+       6. SKILL CARDS & INTERACTIVE 1 KM GPS RADAR
+       ========================================================= */
+    .skill-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .skill-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skill-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+
+    .skill-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    /* Interactive 1 km Radar Box */
+    .radar-canvas {
+      position: relative;
+      width: 100%;
+      height: 230px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow: hidden;
+      cursor: crosshair;
+      user-select: none;
+      touch-action: none;
+      margin: 12px 0;
+    }
+
+    /* Green dashed 1 km circle: radius = 64px (diameter = 128px) */
+    .radar-zone {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 128px;
+      height: 128px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 2px dashed #059669;
+      background: radial-gradient(circle, rgba(5, 150, 105, 0.14) 0%, rgba(5, 150, 105, 0.04) 70%);
+      pointer-events: none;
+    }
+
+    .radar-zone.out {
+      border-color: #dc2626;
+      background: radial-gradient(circle, rgba(220, 38, 38, 0.12) 0%, rgba(220, 38, 38, 0.03) 70%);
+    }
+
+    .radar-zone-tag {
+      position: absolute;
+      left: 50%;
+      top: calc(50% - 76px);
+      transform: translateX(-50%);
+      font-size: 10px;
+      font-weight: 800;
+      color: #047857;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid #a7f3d0;
+      pointer-events: none;
+    }
+
+    .radar-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.25);
+      pointer-events: none;
+    }
+
+    .radar-pin {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background-color: #0f172a;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .radar-pin.out {
+      background-color: #dc2626;
+    }
+
+    .gps-meta-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .gps-meta-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .gps-meta-val {
+      font-size: 12px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    .request-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+
+    .request-item:last-child { margin-bottom: 0; }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .text-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #0f172a;
+      background-color: #ffffff;
+      outline: none;
+    }
+
+    .text-input:focus {
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+    }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      padding: 8px 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    td {
+      font-size: 13px;
+      color: #0f172a;
+      padding: 11px 6px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .inline-progress { display: flex; align-items: center; gap: 8px; }
+    .mini-track { width: 72px; height: 6px; background-color: #e2e8f0; border-radius: 999px; overflow: hidden; }
+
+    /* =========================================================
+       7. MODALS & TOAST
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title { font-size: 16px; font-weight: 800; color: #0f172a; }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      line-height: 1;
+      color: #64748b;
+      cursor: pointer;
+    }
+
+    .qr-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+    .qr-frame {
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .totp-box {
+      width: 100%;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .totp-code {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.22em;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .question-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      color: #0f172a;
+      margin: 12px 0 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      max-width: 360px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: #0f172a;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      display: none;
+    }
+
+    .toast.show { display: block; }
+    .toast.success { background-color: #059669; }
+    .toast.error { background-color: #dc2626; }
+
+    /* =========================================================
+       8. PRINT STYLESHEET (OFFICIAL PDF REPORT)
+       ========================================================= */
+    #print-report { display: none; }
+
+    @media print {
+      .no-print, .bg-watermark, .toast, .modal-backdrop { display: none !important; }
+      #print-report { display: block !important; padding: 20px; color: #0f172a; }
+    }
+
+    /* =========================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================= */
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .header-inner { justify-content: center; }
+      .brand { width: 100%; justify-content: space-between; }
+      .role-nav { width: 100%; justify-content: space-between; }
+      .role-btn { flex: 1; justify-content: center; padding: 8px 10px; }
+      .btn-grid-2 { grid-template-columns: 1fr; }
+      .gps-meta-bar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Rotating State Customs Service Emblem Watermark -->
+  <div id="watermark-slot" class="bg-watermark" aria-hidden="true"></div>
+
+  <!-- Sticky White Header -->
+  <header class="header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div id="header-logo-slot" class="brand-logo"></div>
+        <div>
+          <div class="brand-title">Unipras</div>
+          <div class="brand-sub">Davlat Bojxona Xizmati &bull; Zero-PII</div>
+        </div>
+      </div>
+
+      <nav class="role-nav" aria-label="Rollar">
+        <button id="tab-kursant" class="role-btn" onclick="setRole('kursant')">Kursant</button>
+        <button id="tab-murabbiy" class="role-btn" onclick="setRole('murabbiy')">
+          <span>Murabbiy</span>
+          <span id="pending-badge" class="pending-dot" style="display:none;">0</span>
+        </button>
+        <button id="tab-kafedra" class="role-btn" onclick="setRole('kafedra')">Kafedra</button>
+      </nav>
+
+      <button class="btn-reset" onclick="resetApp()">Tiklash</button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app" class="main-container no-print"></main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print"></div>
+
+  <!-- QR & Offline TOTP Modal -->
+  <div id="qr-modal" class="modal-backdrop no-print">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title">QR va Oflayn Tasdiqlash</span>
+        <button class="modal-close" onclick="closeModal('qr-modal')">&times;</button>
+      </div>
+      <div class="qr-wrap">
+        <div id="qr-svg-holder" class="qr-frame"></div>
+        <div class="totp-box">
+          <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:#64748b;">Oflayn TOTP kodi</div>
+          <div id="qr-totp-value" class="totp-code mono">000000</div>
+        </div>
+        <div id="qr-task-title" style="font-size:13px; font-weight:600; color:#334155; margin-bottom:16px;"></div>
+      </div>
+      <div class="btn-grid-2">
+        <button class="btn btn-outline" onclick="closeModal('qr-modal')">Yopish</button>
+        <button class="btn btn-primary" onclick="closeModal('qr-modal'); setRole('murabbiy');">Murabbiyga o'tish &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Random Defense Modal -->
+  <div id="defense-modal" class="modal-backdrop no-print">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="modal-title text-amber">Tasodifiy himoya</span>
+        <button class="modal-close" onclick="closeModal('defense-modal')">&times;</button>
+      </div>
+      <div id="defense-skill-name" style="font-size:14px; font-weight:700; color:#0f172a;"></div>
+      <div id="defense-question-text" class="question-box"></div>
+      <div class="btn-grid-2">
+        <button class="btn btn-soft-red" onclick="resolveDefense(false)">Bekor qilish (-5 ball)</button>
+        <button class="btn btn-primary" onclick="resolveDefense(true)">Tasdiqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print-only Official Report -->
+  <div id="print-report"></div>
+
+  <script>
+    // =========================================================================
+    // 1. INLINE SVG EMBLEM (STATE CUSTOMS SERVICE OF UZBEKISTAN)
+    // =========================================================================
+    function buildCustomsEmblemSVG(idPrefix) {
+      return `
+        <svg viewBox="0 0 400 400" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${idPrefix}-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f1f5f9"/>
+              <stop offset="50%" stop-color="#94a3b8"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+            <linearGradient id="${idPrefix}-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="50%" stop-color="#d97706"/>
+              <stop offset="100%" stop-color="#92400e"/>
+            </linearGradient>
+            <radialGradient id="${idPrefix}-globe" cx="45%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="65%" stop-color="#e2e8f0"/>
+              <stop offset="100%" stop-color="#94a3b8"/>
+            </radialGradient>
+            <path id="${idPrefix}-topArc" d="M 86,200 A 114,114 0 1,1 314,200" />
+            <path id="${idPrefix}-botArc" d="M 74,204 A 126,126 0 0,0 326,204" />
+          </defs>
+
+          <!-- 8-Pointed Silver Star -->
+          <g stroke="#64748b" stroke-width="1.5">
+            <rect x="78" y="78" width="244" height="244" fill="url(#${idPrefix}-silver)" />
+            <rect x="78" y="78" width="244" height="244" fill="url(#${idPrefix}-silver)" transform="rotate(45 200 200)" />
+          </g>
+
+          <!-- Outer White Rim & Official Emerald Green Ring -->
+          <circle cx="200" cy="200" r="142" fill="#ffffff" stroke="#94a3b8" stroke-width="2" />
+          <circle cx="200" cy="200" r="134" fill="#059669" />
+
+          <!-- Inner Globe with Grid -->
+          <circle cx="200" cy="200" r="98" fill="url(#${idPrefix}-globe)" stroke="#ffffff" stroke-width="2.5" />
+          <g stroke="#475569" stroke-width="1" fill="none" opacity="0.55">
+            <ellipse cx="200" cy="200" rx="34" ry="98" />
+            <ellipse cx="200" cy="200" rx="68" ry="98" />
+            <line x1="200" y1="102" x2="200" y2="298" />
+            <line x1="102" y1="200" x2="298" y2="200" />
+            <ellipse cx="200" cy="162" rx="90" ry="18" />
+            <ellipse cx="200" cy="238" rx="90" ry="18" />
+          </g>
+
+          <!-- Golden Uzbekistan Map Silhouette -->
+          <path d="M126,198 L148,176 L176,184 L205,194 L232,190 L262,212 L274,208 L266,226 L236,224 L214,240 L188,232 L162,238 L138,224 Z"
+                fill="url(#${idPrefix}-gold)" stroke="#78350f" stroke-width="1.2" opacity="0.92" />
+
+          <!-- Golden Winged Caduceus -->
+          <g fill="url(#${idPrefix}-gold)" stroke="#78350f" stroke-width="1.2">
+            <rect x="196.5" y="130" width="7" height="148" rx="3" />
+            <circle cx="200" cy="126" r="8" />
+            <path d="M196,142 C172,126 144,126 124,136 C138,144 152,148 164,150 C148,154 138,158 134,162 C154,162 174,158 196,154 Z" />
+            <path d="M204,142 C228,126 256,126 276,136 C262,144 248,148 236,150 C252,154 262,158 266,162 C246,162 226,158 204,154 Z" />
+            <path d="M178,170 C166,184 226,196 218,214 C212,228 180,236 196,254" fill="none" stroke="url(#${idPrefix}-gold)" stroke-width="6" stroke-linecap="round" />
+            <path d="M222,170 C234,184 174,196 182,214 C188,228 220,236 204,254" fill="none" stroke="url(#${idPrefix}-gold)" stroke-width="6" stroke-linecap="round" />
+          </g>
+
+          <!-- Curved White Text -->
+          <text fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="16" letter-spacing="1.2">
+            <textPath href="#${idPrefix}-topArc" startOffset="50%" text-anchor="middle">O'ZBEKISTON RESPUBLIKASI</textPath>
+          </text>
+          <text fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="15.5" letter-spacing="1.4">
+            <textPath href="#${idPrefix}-botArc" startOffset="50%" text-anchor="middle">DAVLAT BOJXONA XIZMATI</textPath>
+          </text>
+
+          <!-- Side Gold Stars -->
+          <circle cx="84" cy="200" r="6" fill="url(#${idPrefix}-gold)" stroke="#ffffff" stroke-width="1" />
+          <circle cx="316" cy="200" r="6" fill="url(#${idPrefix}-gold)" stroke="#ffffff" stroke-width="1" />
+        </svg>
+      `;
+    }
+
+    document.getElementById('watermark-slot').innerHTML = buildCustomsEmblemSVG('wm');
+    document.getElementById('header-logo-slot').innerHTML = buildCustomsEmblemSVG('hdr');
+
+    // =========================================================================
+    // 2. CONFIGURATION & STATE (STRICTLY BOJXONA, 1 KM GEOFENCING)
+    // =========================================================================
+    const STORAGE_KEY = 'unipras_bojxona_1km_v1';
+    const ALLOWED_RADIUS_M = 1000; // 1 km geofencing threshold
+    const RADAR_RADIUS_PX = 64;    // 64px in radar = 1000 meters (1 km)
+    const DAILY_LIMIT = 3;
+
+    const DEFAULT_POST = {
+      name: 'Toshkent-Tovar TIF bojxona posti',
+      lat: 41.2995,
+      lng: 69.2401
+    };
+
+    const SKILLS = [
+      {
+        id: 'b1',
+        title: 'BYUD deklaratsiyasini tekshirish',
+        required: 3,
+        question: 'BYUDda tovarning bojxona qiymati shubhali bo\'lsa, inspektor qaysi usullar va hujjatlar asosida qo\'shimcha tekshiruv o\'tkazadi?'
+      },
+      {
+        id: 'b2',
+        title: 'Yukni rentgen (IDK) nazoratidan o\'tkazish',
+        required: 2,
+        question: 'IDK rentgen tasvirida organik va noorganik moddalar qaysi ranglar orqali farqlanadi hamda yashirin bo\'shliq topilganda nima qilinadi?'
+      },
+      {
+        id: 'b3',
+        title: 'Bojxona ko\'rigi dalolatnomasi tuzish',
+        required: 3,
+        question: 'Bojxona ko\'rigi dalolatnomasida qaysi majburiy rekvizitlar ko\'rsatilishi va xolislar ishtiroki qachon ta\'minlanishi shart?'
+      },
+      {
+        id: 'b4',
+        title: 'Xavfni boshqarish (qizil yo\'lak) tahlili',
+        required: 2,
+        question: 'Xavfni boshqarish tizimi yukni "Qizil yo\'lak"ka yo\'naltirganda bajarilishi majburiy bo\'lgan nazorat shakllari qaysilar?'
+      },
+      {
+        id: 'b5',
+        title: 'TIF TN bo\'yicha tovar kodini tasniflash',
+        required: 2,
+        question: 'TIF TN kodi noto\'g\'ri tasniflangani aniqlanganda bojxona to\'lovlarini qayta hisoblash tartibi qanday amalga oshiriladi?'
+      },
+      {
+        id: 'b6',
+        title: 'Bojxona to\'lovlarini hisoblash va nazorat qilish',
+        required: 2,
+        question: 'Import bojxona boji, aksiz solig\'i va QQS qaysi ketma-ketlikda va qaysi baza asosida hisoblanadi?'
+      }
+    ];
+
+    function getInitialState() {
+      return {
+        role: 'kursant',
+        post: { ...DEFAULT_POST },
+        dailyCount: 1,
+        mentorRating: 94,
+        fraudBlocks: 1,
+        gpsMode: 'radar',  // 'radar' | 'real'
+        radarOffset: { dx: 11, dy: -4 }, // ~180m from center (64px = 1000m)
+        realGps: null,
+        progress: { b1: 1, b2: 0, b3: 0, b4: 0, b5: 0, b6: 0 },
+        pending: [],
+        logs: [
+          { hash: '7f4a...29c1', action: 'BYUD deklaratsiyasi tasdiqlandi', source: '180 m', status: 'OK' },
+          { hash: 'c18e...04b2', action: 'Hududdan tashqari urinish', source: '1.80 km', status: 'BLOCK' }
+        ]
+      };
+    }
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || getInitialState();
+    let activeDefenseSkillId = null;
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function resetApp() {
+      state = getInitialState();
+      save();
+      render();
+      showToast('Ma\'lumotlar boshlang\'ich holatga tiklandi');
+    }
+
+    // =========================================================================
+    // 3. GPS (HAVERSINE & 1 KM RADAR) UTILITIES
+    // =========================================================================
+    function haversineMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function formatDistance(meters) {
+      if (meters === null || meters === undefined) return '—';
+      if (meters >= 1000) return `${(meters / 1000).toFixed(2)} km`;
+      return `${meters} m`;
+    }
+
+    function getGpsInfo() {
+      if (state.gpsMode === 'real' && state.realGps) {
+        const dist = haversineMeters(state.realGps.lat, state.realGps.lng, state.post.lat, state.post.lng);
+        return {
+          lat: state.realGps.lat,
+          lng: state.realGps.lng,
+          distance: dist,
+          inZone: dist <= ALLOWED_RADIUS_M,
+          label: 'Real GPS'
+        };
+      }
+      // Interactive radar offset (64px = 1000m)
+      const pxDist = Math.hypot(state.radarOffset.dx, state.radarOffset.dy);
+      const meters = Math.round((pxDist / RADAR_RADIUS_PX) * ALLOWED_RADIUS_M);
+      const latOffset = (-state.radarOffset.dy / RADAR_RADIUS_PX) * 0.009;
+      const lngOffset = (state.radarOffset.dx / RADAR_RADIUS_PX) * 0.012;
+      return {
+        lat: state.post.lat + latOffset,
+        lng: state.post.lng + lngOffset,
+        distance: meters,
+        inZone: meters <= ALLOWED_RADIUS_M,
+        label: 'Interaktiv Radar'
+      };
+    }
+
+    function detectRealGps() {
+      if (!navigator.geolocation) {
+        showToast('Brauzer GPS ni qo\'llab-quvvatlamaydi', 'error');
+        return;
+      }
+      showToast('Real GPS koordinatalar aniqlanmoqda...');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.realGps = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          state.gpsMode = 'real';
+          save();
+          render();
+          showToast('Real GPS aniqlandi', 'success');
+        },
+        () => showToast('GPS ruxsati berilmadi. Radar yoki tugmalardan foydalaning.', 'error'),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function setCurrentAsPost() {
+      if (state.realGps) {
+        state.post = {
+          name: 'Joriy joylashuv (Faol post)',
+          lat: state.realGps.lat,
+          lng: state.realGps.lng
+        };
+        state.gpsMode = 'real';
+        save();
+        render();
+        showToast('Joriy joylashuv post (0 m) etib belgilandi', 'success');
+        return;
+      }
+      if (!navigator.geolocation) {
+        showToast('GPS mavjud emas', 'error');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.realGps = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          state.post = {
+            name: 'Joriy joylashuv (Faol post)',
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude
+          };
+          state.gpsMode = 'real';
+          save();
+          render();
+          showToast('Joriy joylashuv post (0 m) etib belgilandi', 'success');
+        },
+        () => showToast('Avval brauzerda GPS ruxsatini yoqing', 'error'),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function setPresetDistance(meters) {
+      const px = (meters / ALLOWED_RADIUS_M) * RADAR_RADIUS_PX;
+      state.gpsMode = 'radar';
+      state.radarOffset = { dx: Math.round(px * 0.92), dy: Math.round(-px * 0.39) };
+      save();
+      render();
+      showToast(meters <= ALLOWED_RADIUS_M ? `Hududda (${formatDistance(meters)})` : `Tashqarida (${formatDistance(meters)})`);
+    }
+
+    // =========================================================================
+    // 4. WORKFLOW & UI HELPERS
+    // =========================================================================
+    function setRole(role) {
+      state.role = role;
+      save();
+      render();
+    }
+
+    function genHash() {
+      const h = () => Math.floor(Math.random() * 0xffff).toString(16).padStart(4, '0');
+      return `${h()}...${h()}`;
+    }
+
+    function nowTime() {
+      return new Date().toTimeString().slice(0, 5);
+    }
+
+    function genQRSVG(code) {
+      let rects = '';
+      const seed = parseInt(code, 10) || 425100;
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const isFinder = (r < 3 && c < 3) || (r < 3 && c > 5) || (r > 5 && c < 3);
+          const bit = ((seed * (r + 3) + c * 17) % 7) > 2;
+          if (isFinder || bit) {
+            rects += `<rect x="${c * 16}" y="${r * 16}" width="14" height="14" rx="2" fill="#0f172a" />`;
+          }
+        }
+      }
+      return `<svg width="144" height="144" viewBox="0 0 144 144">${rects}</svg>`;
+    }
+
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast show no-print ${type === 'success' ? 'success' : type === 'error' ? 'error' : ''}`;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.className = 'toast no-print'; }, 3000);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function calcStats() {
+      let totalReq = 0, totalDone = 0;
+      SKILLS.forEach(s => {
+        totalReq += s.required;
+        totalDone += Math.min(s.required, state.progress[s.id] || 0);
+      });
+      return { totalReq, totalDone, pct: Math.round((totalDone / totalReq) * 100) };
+    }
+
+    function createSkillRequest(skillId) {
+      if (state.dailyCount >= DAILY_LIMIT) {
+        showToast('Kunlik Anti-Frod limiti (3/3) to\'lgan', 'error');
+        return;
+      }
+      const skill = SKILLS.find(s => s.id === skillId);
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+
+      state.pending = state.pending.filter(p => p.skillId !== skillId);
+      state.pending.unshift({
+        id: Date.now().toString(),
+        skillId,
+        title: skill.title,
+        code,
+        time: nowTime()
+      });
+      save();
+
+      document.getElementById('qr-svg-holder').innerHTML = genQRSVG(code);
+      document.getElementById('qr-totp-value').textContent = code;
+      document.getElementById('qr-task-title').textContent = skill.title;
+      openModal('qr-modal');
+      render();
+    }
+
+    function approveRequest(reqId, viaTotp = false) {
+      const idx = state.pending.findIndex(p => p.id === reqId);
+      if (idx === -1) return;
+      const req = state.pending[idx];
+      const gps = getGpsInfo();
+
+      if (!viaTotp && !gps.inZone) {
+        state.fraudBlocks++;
+        state.logs.unshift({
+          hash: genHash(),
+          action: 'GPS cheklov blokladi',
+          source: formatDistance(gps.distance),
+          status: 'BLOCK'
+        });
+        save();
+        render();
+        showToast(`Anti-Frod blokladi: ${formatDistance(gps.distance)} (limit: 1 km)`, 'error');
+        return;
+      }
+
+      if (state.dailyCount >= DAILY_LIMIT) {
+        state.fraudBlocks++;
+        state.logs.unshift({
+          hash: genHash(),
+          action: 'Kunlik limit oshdi',
+          source: 'Anti-Frod',
+          status: 'BLOCK'
+        });
+        save();
+        render();
+        showToast('Anti-Frod blokladi: Kunlik limit to\'lgan', 'error');
+        return;
+      }
+
+      const skill = SKILLS.find(s => s.id === req.skillId);
+      const cur = state.progress[req.skillId] || 0;
+      if (cur < skill.required) state.progress[req.skillId] = cur + 1;
+      state.dailyCount++;
+      state.mentorRating = Math.min(100, state.mentorRating + 1);
+      state.pending.splice(idx, 1);
+      state.logs.unshift({
+        hash: genHash(),
+        action: skill.title,
+        source: viaTotp ? 'Oflayn TOTP' : formatDistance(gps.distance),
+        status: 'OK'
+      });
+      save();
+      render();
+      showToast('Ko\'nikma tasdiqlandi (+1 reyting)', 'success');
+    }
+
+    function verifyOfflineCode() {
+      const input = document.getElementById('totp-input');
+      const code = (input.value || '').trim();
+      const match = state.pending.find(p => p.code === code);
+      if (!match) {
+        showToast('6 xonali kod topilmadi', 'error');
+        return;
+      }
+      approveRequest(match.id, true);
+    }
+
+    function openDefenseModal(skillId) {
+      const skill = SKILLS.find(s => s.id === skillId);
+      if (!skill) return;
+      activeDefenseSkillId = skillId;
+      document.getElementById('defense-skill-name').textContent = skill.title;
+      document.getElementById('defense-question-text').textContent = skill.question;
+      openModal('defense-modal');
+    }
+
+    function resolveDefense(passed) {
+      if (!activeDefenseSkillId) return;
+      if (passed) {
+        state.logs.unshift({ hash: genHash(), action: 'Himoya tasdiqlandi', source: 'Kafedra', status: 'OK' });
+        showToast('Himoya tasdiqlandi', 'success');
+      } else {
+        const cur = state.progress[activeDefenseSkillId] || 0;
+        if (cur > 0) state.progress[activeDefenseSkillId] = cur - 1;
+        state.mentorRating = Math.max(0, state.mentorRating - 5);
+        state.fraudBlocks++;
+        state.logs.unshift({ hash: genHash(), action: 'Himoya rad etildi (-5 ball)', source: 'Kafedra', status: 'BLOCK' });
+        showToast('Ko\'nikma bekor qilindi (-5 ball)', 'error');
+      }
+      activeDefenseSkillId = null;
+      closeModal('defense-modal');
+      save();
+      render();
+    }
+
+    function printReport() {
+      const stats = calcStats();
+      const rows = SKILLS.map(s => {
+        const done = state.progress[s.id] || 0;
+        return `
+          <tr>
+            <td style="padding:8px 0; border-bottom:1px solid #cbd5e1;">${s.title}</td>
+            <td style="padding:8px 0; border-bottom:1px solid #cbd5e1; text-align:right; font-weight:700;" class="mono">${done} / ${s.required}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('print-report').innerHTML = `
+        <div style="border-bottom:2px solid #0f172a; padding-bottom:14px; margin-bottom:18px; display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div style="font-size:11px; font-weight:800; color:#047857; text-transform:uppercase;">Davlat Bojxona Xizmati &bull; Zero-PII</div>
+            <h1 style="font-size:22px; font-weight:800; margin-top:4px;">Unipras — Rasmiy Stajirovka Hisoboti</h1>
+          </div>
+          <div style="text-align:right; font-size:12px; color:#334155;">
+            <div><strong>Kursant:</strong> BI-425-01</div>
+            <div><strong>Post:</strong> ${state.post.name}</div>
+            <div><strong>GPS zona:</strong> 1 km (1000 m)</div>
+            <div><strong>Sana:</strong> ${new Date().toLocaleDateString('uz-UZ')}</div>
+          </div>
+        </div>
+        <table style="width:100%; border-collapse:collapse; margin-bottom:20px;">
+          <thead>
+            <tr>
+              <th style="text-align:left; border-bottom:2px solid #0f172a; padding-bottom:6px;">Bojxona ko'nikmasi</th>
+              <th style="text-align:right; border-bottom:2px solid #0f172a; padding-bottom:6px;">Natija</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:#334155; border-top:1px solid #cbd5e1; padding-top:12px;">
+          <div>Umumiy o'zlashtirish: <strong>${stats.pct}%</strong></div>
+          <div>Murabbiy reytingi: <strong>${state.mentorRating}/100</strong></div>
+          <div>Anti-Frod: <strong>Zero-PII Faol</strong></div>
+        </div>
+      `;
+      window.print();
+    }
+
+    // =========================================================================
+    // 5. RENDER VIEWS
+    // =========================================================================
+    function renderKursant() {
+      const stats = calcStats();
+      const cards = SKILLS.map(s => {
+        const done = state.progress[s.id] || 0;
+        const pct = Math.min(100, Math.round((done / s.required) * 100));
+        const isComplete = done >= s.required;
+        const isPending = state.pending.some(p => p.skillId === s.id);
+
+        return `
+          <div class="card skill-card">
+            <div>
+              <div class="skill-top">
+                <div class="skill-title">${s.title}</div>
+                <span class="pill mono ${isComplete ? 'pill-green' : 'pill-slate'}">${done}/${s.required}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <div class="skill-footer">
+              ${isPending
+                ? '<span style="font-size:12px; font-weight:700; color:#d97706;">Tasdiqlash kutilmoqda</span>'
+                : `<span style="font-size:12px; color:#64748b;">${isComplete ? 'Yopilgan' : 'Majburiy'}</span>`
+              }
+              <button class="btn ${isComplete ? 'btn-soft-green' : 'btn-primary'}" onclick="createSkillRequest('${s.id}')" ${isComplete ? 'disabled' : ''}>
+                ${isComplete ? 'Bajarildi' : 'QR / Kod'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="grid-3">
+          <div class="card">
+            <div class="metric-label">Umumiy o'zlashtirish</div>
+            <div class="metric-row">
+              <div class="metric-value">${stats.pct}%</div>
+              <span class="pill pill-green mono">${stats.totalDone} / ${stats.totalReq}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${stats.pct}%"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="metric-label">Kunlik limit (Anti-Frod)</div>
+            <div class="metric-row">
+              <div class="metric-value ${state.dailyCount >= DAILY_LIMIT ? 'text-red' : ''}">${state.dailyCount} / ${DAILY_LIMIT}</div>
+              <span class="pill ${state.dailyCount >= DAILY_LIMIT ? 'pill-red' : 'pill-green'}">${state.dailyCount >= DAILY_LIMIT ? 'To\'ldi' : 'Faol'}</span>
+            </div>
+            <div class="metric-note">Kursant: <strong class="mono">BI-425-01</strong></div>
+          </div>
+
+          <div class="card">
+            <div class="metric-label">Amaliyot posti</div>
+            <div style="font-size:14px; font-weight:800; color:#0f172a; margin-top:4px;">${state.post.name}</div>
+            <div class="metric-note text-green"><strong>GPS zona: 1 km</strong></div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div class="section-title">Bojxona Skill-Matrix</div>
+          <div class="section-sub">6 ta ko'nikma</div>
+        </div>
+        <div class="grid-2">${cards}</div>
+      `;
+    }
+
+    function renderMurabbiy() {
+      const gps = getGpsInfo();
+      // Calculate pin pixel position relative to radar center
+      let pinDx = state.radarOffset.dx;
+      let pinDy = state.radarOffset.dy;
+      if (state.gpsMode === 'real' && state.realGps) {
+        const clampedDist = Math.min(gps.distance, 1800);
+        const px = (clampedDist / ALLOWED_RADIUS_M) * RADAR_RADIUS_PX;
+        pinDx = Math.round(px * 0.7);
+        pinDy = Math.round(-px * 0.7);
+      }
+
+      const pendingHtml = state.pending.length ? state.pending.map(p => `
+        <div class="request-item">
+          <div>
+            <div style="font-size:13px; font-weight:700; color:#0f172a;">${p.title}</div>
+            <div style="font-size:12px; color:#64748b; margin-top:2px;">${p.time} &bull; Kod: <strong class="mono text-amber">${p.code}</strong></div>
+          </div>
+          <button class="btn ${gps.inZone ? 'btn-primary' : 'btn-danger'}" onclick="approveRequest('${p.id}')">Tasdiqlash</button>
+        </div>
+      `).join('') : '<div style="text-align:center; padding:24px 0; font-size:13px; color:#64748b;">Yangi so\'rovlar yo\'q</div>';
+
+      return `
+        <div class="grid-3">
+          <div class="card card-slate">
+            <div class="metric-label">Murabbiy reytingi</div>
+            <div class="metric-value">${state.mentorRating} <span style="font-size:14px; font-weight:600; color:#64748b;">/ 100</span></div>
+          </div>
+
+          <div class="card">
+            <div class="metric-label">Kutilayotgan so'rovlar</div>
+            <div class="metric-value">${state.pending.length}</div>
+          </div>
+
+          <div class="card">
+            <div class="metric-label">GPS holati</div>
+            <div style="font-size:16px; font-weight:800; margin-top:6px;" class="${gps.inZone ? 'text-green' : 'text-red'}">
+              ${gps.inZone ? `Hududda (${formatDistance(gps.distance)})` : `Hududdan tashqarida (${formatDistance(gps.distance)})`}
+            </div>
+            <div class="metric-note">${gps.label}</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Interactive 1 km GPS Geofencing Card -->
+          <div class="card">
+            <div class="section-head" style="margin-bottom:4px;">
+              <div>
+                <div style="font-size:15px; font-weight:800; color:#0f172a;">Geofencing nazorati</div>
+                <div style="font-size:11px; color:#64748b;">Ruxsat etilgan radius: 1 km (1000 m)</div>
+              </div>
+              <span class="pill mono ${gps.inZone ? 'pill-green' : 'pill-red'}">${formatDistance(gps.distance)} / 1 km</span>
+            </div>
+
+            <div id="radar-box" class="radar-canvas">
+              <div class="radar-zone ${gps.inZone ? '' : 'out'}"></div>
+              <div class="radar-zone-tag">1 km zona</div>
+              <div class="radar-center"></div>
+              <div class="radar-pin ${gps.inZone ? '' : 'out'}" style="left:calc(50% + ${pinDx}px); top:calc(50% + ${pinDy}px);"></div>
+            </div>
+
+            <div class="gps-meta-bar">
+              <div>
+                <div class="gps-meta-label">Latitude</div>
+                <div class="gps-meta-val mono">${gps.lat.toFixed(5)}</div>
+              </div>
+              <div>
+                <div class="gps-meta-label">Longitude</div>
+                <div class="gps-meta-val mono">${gps.lng.toFixed(5)}</div>
+              </div>
+              <div>
+                <div class="gps-meta-label">Masofa</div>
+                <div class="gps-meta-val mono ${gps.inZone ? 'text-green' : 'text-red'}">${formatDistance(gps.distance)}</div>
+              </div>
+            </div>
+
+            <div class="btn-grid-2" style="margin-bottom:10px;">
+              <button class="btn btn-primary" onclick="detectRealGps()">Real GPS ni aniqlash</button>
+              <button class="btn btn-soft-green" onclick="setCurrentAsPost()">Joriy joylashuvni post deb belgilash</button>
+            </div>
+
+            <div class="btn-grid-2">
+              <button class="btn btn-outline" onclick="setPresetDistance(180)">Hududda (180 m)</button>
+              <button class="btn btn-soft-red" onclick="setPresetDistance(1800)">Tashqarida (1.8 km)</button>
+            </div>
+          </div>
+
+          <!-- Pending Requests & Offline TOTP -->
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <div class="card">
+              <div style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:12px;">Kursant so'rovlari</div>
+              ${pendingHtml}
+            </div>
+
+            <div class="card">
+              <div style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:12px;">Oflayn TOTP tasdiqlash</div>
+              <div class="input-row">
+                <input id="totp-input" class="text-input mono" type="text" maxlength="6" placeholder="6 xonali kod" />
+                <button class="btn btn-navy" onclick="verifyOfflineCode()">Tasdiqlash</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderKafedra() {
+      const stats = calcStats();
+      const completedSkills = SKILLS.filter(s => (state.progress[s.id] || 0) > 0);
+      const defenseId = completedSkills.length ? completedSkills[0].id : null;
+
+      const cadets = [
+        { id: 'BI-425-01', pct: stats.pct, status: 'Faol', live: true },
+        { id: 'BI-425-02', pct: 80, status: 'Faol', live: false },
+        { id: 'BI-425-03', pct: 25, status: 'Nazoratda', live: false },
+        { id: 'BI-425-04', pct: 90, status: 'Faol', live: false }
+      ];
+
+      const cadetRows = cadets.map(c => `
+        <tr>
+          <td class="mono" style="font-weight:700;">${c.id}</td>
+          <td>
+            <div class="inline-progress">
+              <div class="mini-track">
+                <div class="progress-fill ${c.pct < 35 ? 'danger' : ''}" style="width:${c.pct}%"></div>
+              </div>
+              <span class="mono" style="font-size:12px; font-weight:700;">${c.pct}%</span>
+            </div>
+          </td>
+          <td><span class="pill ${c.status === 'Faol' ? 'pill-green' : 'pill-amber'}">${c.status}</span></td>
+          <td style="text-align:right;">
+            ${c.live && defenseId
+              ? `<button class="btn btn-soft-amber" style="padding:6px 10px; font-size:12px;" onclick="openDefenseModal('${defenseId}')">Himoya</button>`
+              : '<span style="color:#94a3b8;">—</span>'
+            }
+          </td>
+        </tr>
+      `).join('');
+
+      const logRows = state.logs.slice(0, 7).map(l => `
+        <tr>
+          <td class="mono" style="font-size:12px; color:#64748b;">${l.hash}</td>
+          <td style="font-weight:600;">${l.action}</td>
+          <td class="mono" style="font-size:12px; color:#475569;">${l.source}</td>
+          <td style="text-align:right;">
+            <span class="pill mono ${l.status === 'OK' ? 'pill-green' : 'pill-red'}">${l.status}</span>
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="section-head">
+          <div class="section-title">Kafedra monitoringi</div>
+          <button class="btn btn-navy" onclick="printReport()">PDF Hisobot</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="card">
+            <div class="metric-label">O'zlashtirish</div>
+            <div class="metric-value">${stats.pct}%</div>
+          </div>
+          <div class="card">
+            <div class="metric-label">Anti-Frod bloklari</div>
+            <div class="metric-value text-red">${state.fraudBlocks}</div>
+          </div>
+          <div class="card">
+            <div class="metric-label">Murabbiy reytingi</div>
+            <div class="metric-value text-amber">${state.mentorRating}</div>
+          </div>
+          <div class="card">
+            <div class="metric-label">Xavfsizlik</div>
+            <div class="metric-value text-green" style="font-size:20px; margin-top:4px;">Zero-PII</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:12px;">Kursantlar (Anonim ID)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Progress</th>
+                    <th>Holat</th>
+                    <th style="text-align:right;">Tekshiruv</th>
+                  </tr>
+                </thead>
+                <tbody>${cadetRows}</tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-size:15px; font-weight:800; color:#0f172a; margin-bottom:12px;">Audit Log (Zero-PII)</div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Hash</th>
+                    <th>Harakat</th>
+                    <th>Manba</th>
+                    <th style="text-align:right;">Status</th>
+                  </tr>
+                </thead>
+                <tbody>${logRows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Bind interactive drag/click on 1 km GPS Radar
+    function bindRadar() {
+      const box = document.getElementById('radar-box');
+      if (!box) return;
+      let dragging = false;
+
+      const updatePoint = (clientX, clientY) => {
+        const rect = box.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const maxDx = rect.width / 2 - 12;
+        const maxDy = rect.height / 2 - 12;
+        const dx = Math.max(-maxDx, Math.min(maxDx, Math.round(clientX - cx)));
+        const dy = Math.max(-maxDy, Math.min(maxDy, Math.round(clientY - cy)));
+        state.gpsMode = 'radar';
+        state.radarOffset = { dx, dy };
+        save();
+        render();
+      };
+
+      box.onmousedown = (e) => { dragging = true; updatePoint(e.clientX, e.clientY); };
+      window.onmousemove = (e) => { if (dragging) updatePoint(e.clientX, e.clientY); };
+      window.onmouseup = () => { dragging = false; };
+
+      box.ontouchstart = (e) => { dragging = true; updatePoint(e.touches[0].clientX, e.touches[0].clientY); };
+      box.ontouchmove = (e) => { if (dragging) { e.preventDefault(); updatePoint(e.touches[0].clientX, e.touches[0].clientY); } };
+      box.ontouchend = () => { dragging = false; };
+    }
+
+    function render() {
+      ['kursant', 'murabbiy', 'kafedra'].forEach(r => {
+        document.getElementById(`tab-${r}`).classList.toggle('active', r === state.role);
+      });
+
+      const badge = document.getElementById('pending-badge');
+      if (state.pending.length > 0) {
+        badge.textContent = state.pending.length;
+        badge.style.display = 'inline-block';
+      } else {
+        badge.style.display = 'none';
+      }
+
+      const app = document.getElementById('app');
+      if (state.role === 'kursant') app.innerHTML = renderKursant();
+      else if (state.role === 'murabbiy') { app.innerHTML = renderMurabbiy(); bindRadar(); }
+      else app.innerHTML = renderKafedra();
+    }
+
+    render();
+  </script>
+</body>
+</html>
